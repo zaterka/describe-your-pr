@@ -1,0 +1,26 @@
+name: "PR Description Check"
+description: "Fails if a PR description is empty, unchanged from the template, or still contains all placeholder texts."
+branding:
+  icon: "file-text"
+  color: "orange"
+
+inputs:
+  template-path:
+    description: "Path to the PR template file (auto-detected if not set)"
+    required: false
+    default: ""
+  placeholders:
+    description: "Comma-separated placeholder texts that must be replaced. If empty, auto-detects from template."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Check PR description
+      shell: bash
+      env:
+        PR_BODY: ${{ github.event.pull_request.body }}
+        INPUT_TEMPLATE_PATH: ${{ inputs.template-path }}
+        INPUT_PLACEHOLDERS: ${{ inputs.placeholders }}
+      run: ${{ github.action_path }}/check.sh
