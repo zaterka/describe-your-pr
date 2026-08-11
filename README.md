@@ -1,3 +1,5 @@
+
+
 # Describe Your PR
 
 A GitHub Action that ensures pull request descriptions are actually filled in. It compares the PR body against your repository's PR template and fails if developers left it unchanged, empty, or still containing all placeholder texts.
@@ -46,7 +48,7 @@ That's it. The action auto-detects your PR template from the standard GitHub loc
 
 3. **Compares against the template** — normalizes both texts (strips HTML comments, collapses whitespace) and fails if they match.
 
-4. **Detects unfilled placeholders** — auto-identifies instructional lines in your template (lines containing words like "please", "describe", "include", etc.) and fails if all of them are still present in the PR body.
+4. **Detects unfilled placeholders** — auto-identifies instructional lines in your template (lines containing words like "please", "describe", "include", etc.) and fails if all of them are still present in the PR body. *(Note: Lines starting with `#` are ignored to avoid matching markdown headers.)*
 
 ## Inputs
 
